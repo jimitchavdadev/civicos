@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: civicos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-civicos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civicos_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-civicos}
+    ports:
+      - "15501:5432"
+    volumes:
+      - civicos_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-civicos} -d ${POSTGRES_DB:-civicos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: civicos-redis
+    restart: unless-stopped
+    ports:
+      - "16401:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  civicos_pgdata:
