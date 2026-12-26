@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { RequestStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -104,6 +104,12 @@ export class RequestsService {
 
   async update(id: string, dto: UpdateRequestDto, actor: AuthUser) {
     const existing = await this.findOne(id);
+    if (
+      existing.status === RequestStatus.CLOSED ||
+      existing.status === RequestStatus.REJECTED
+    ) {
+      throw new ConflictException(`Service request is already in terminal status ${existing.status}`);
+    }
     const resolvedAt =
       dto.status === RequestStatus.RESOLVED || dto.status === RequestStatus.CLOSED
         ? existing.resolvedAt ?? new Date()
