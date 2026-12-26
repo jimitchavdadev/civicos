@@ -42,7 +42,7 @@ export function Navbar() {
           <span className="tracking-tight text-lg">CivicOS</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -62,7 +62,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {user ? (
             <>
               <span className="text-xs font-medium text-slate-600">
@@ -92,14 +92,14 @@ export function Navbar() {
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <nav aria-label="Mobile" className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <nav aria-label="Mobile" className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <Link

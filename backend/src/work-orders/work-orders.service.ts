@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -25,6 +26,12 @@ export class WorkOrdersService {
     ]);
     if (!request) {
       throw new NotFoundException(`Service request ${dto.requestId} not found`);
+    }
+    if (
+      request.status === RequestStatus.CLOSED ||
+      request.status === RequestStatus.REJECTED
+    ) {
+      throw new ConflictException(`Cannot assign work order to ${request.status} request`);
     }
     if (!contractor || contractor.role !== UserRole.CONTRACTOR) {
       throw new BadRequestException('Target user is not a registered contractor');
@@ -99,6 +106,12 @@ export class WorkOrdersService {
     }
     if (actor.role === UserRole.CONTRACTOR && existing.contractorId !== actor.id) {
       throw new ForbiddenException('Contractors may only update their own work orders');
+    }
+    if (
+      existing.status === WorkOrderStatus.COMPLETED ||
+      existing.status === WorkOrderStatus.CANCELLED
+    ) {
+      throw new ConflictException(`Work order is already in terminal status ${existing.status}`);
     }
 
     const nextReqStatus = this.mapRequestStatus(dto.status);
