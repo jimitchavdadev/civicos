@@ -145,3 +145,7 @@ cd frontend && npm install && npm run build && npx next start -p 13101 -H 127.0.
 - [Audit Report](docs/AUDIT_REPORT.md) · [Feature Verification Matrix](docs/FEATURE_VERIFICATION_MATRIX.md) · [Defect Register](docs/DEFECT_REGISTER.md)
 - [E2E Test Report](docs/E2E_TEST_REPORT.md) · [Security Audit](docs/SECURITY_AUDIT.md) · [Final Quality Report](docs/FINAL_QUALITY_REPORT.md)
 - [System Design](SYSTEM_DESIGN.md) · [API Reference](API.md) · [Database Reference](DATABASE.md) · [ADRs](docs/decisions/ADR-001-stack-and-postgis.md)
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE).
