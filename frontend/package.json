@@ -27,5 +27,6 @@
     "tailwindcss": "^4.0.14",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"
-  }
+  },
+  "license": "Apache-2.0"
 }
